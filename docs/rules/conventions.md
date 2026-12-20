@@ -147,6 +147,11 @@ HTML は文字列の一致ではなく、`scripts/lib/html.mjs` の tokenizer �
   - 自動で入る peer に 2.0 の beta が選ばれると、`@emnapi/core` 1.x と混在する
   - 混在すると、`astro check` が読み込みの段階で落ちる
   - 上流が揃ったら外してよい。外すときは `pnpm check` が通ることを確かめる
+- `css-what` は `pnpm.overrides` で 8.1.0 に固定している
+  - Astro が依存する svgo 4.1.0（最新）が `css-what@^7` を求めるが、脆弱性の修正は 8.1.0 にしか無い（GHSA-4x64-245j-54h4 ほか）
+  - 8 系は ESM だけになったが、svgo・css-select が使う `parse`・`isTraversal`・`SelectorType` は同じ形で残っている
+  - このサイトは SVG の最適化（svgo）を使っていないため、ビルドの出力は変わらない
+  - svgo が `css-what@^8` を求めるようになったら外してよい。外すときは `pnpm audit` と `pnpm build` が通ることを確かめる
 
 ## 8. サーバーとの関わり
 
